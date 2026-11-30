@@ -122,14 +122,14 @@ class ai_generator {
     /**
      * Whether the page must ask a user to accept the AI usage policy before sending anything to generate.
      *
-     * Only core_ai answers to that policy: the hub has its own, and a site without a core_ai provider has nothing
-     * to accept.
+     * The policy covers every source, since the AI Hub sends the text to an external provider too; a site with no
+     * AI source has nothing to accept.
      *
      * @param int $userid The user.
      * @return bool
      */
     public function needs_policy(int $userid): bool {
-        return !ai_policy::agreed($userid) && $this->has_core_ai();
+        return !ai_policy::agreed($userid) && $this->has_key();
     }
 
     /**
@@ -185,7 +185,8 @@ class ai_generator {
      *
      * Routes to the AI Hub (local_aihub) first, which resolves personal then site
      * BYOK keys. Falls back to the Moodle core_ai subsystem when the hub returns no
-     * result or is not installed.
+     * result or is not installed. No source is asked for a user who has not accepted
+     * the site's AI usage policy.
      *
      * @param string $system System instruction (may be empty).
      * @param string $user User prompt text.
@@ -194,7 +195,16 @@ class ai_generator {
      * @return array Result with keys: success (bool), data (string), message (string), provider (string).
      */
     protected function call_api(string $system, string $user, bool $jsonmode, string $description = ''): array {
+        global $USER;
+
         $lasterror = ['success' => false, 'message' => '', 'data' => '', 'provider' => ''];
+
+        // The policy covers every source: the hub sends the text to an external provider as well. A request with
+        // no user behind it (a scheduled task) has nobody to ask.
+        if (!empty($USER->id) && !ai_policy::agreed((int) $USER->id)) {
+            $lasterror['message'] = get_string('error_ai_policy_not_accepted', 'local_playergames');
+            return $lasterror;
+        }
 
         if (class_exists(\local_aihub\ai::class)) {
             $result = \local_aihub\ai::generate_text($system, $user, $jsonmode, 'local_playergames', $description);

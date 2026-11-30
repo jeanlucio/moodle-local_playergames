@@ -27,9 +27,9 @@ namespace local_playergames\local;
 /**
  * Reads the answer of a user to the AI usage policy of the site, which the core keeps.
  *
- * The topic and the reference text of the AI tab go to the external provider of core_ai, so the policy is asked
- * for before the first use, as the AI placements of the core do: the page shows the dialogue of the core, and the
- * generator refuses to reach core_ai without the answer.
+ * The topic and the reference text of the AI tab go to an external provider, through the AI Hub or core_ai, so the
+ * policy is asked for before the first use, as the AI placements of the core do: the page shows the dialogue of the
+ * core, and the generator refuses to reach any AI source without the answer.
  *
  * @package    local_playergames
  * @copyright  2026 Jean Lúcio

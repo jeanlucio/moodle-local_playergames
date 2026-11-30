@@ -185,7 +185,26 @@ final class ai_generator_test extends \advanced_testcase {
     }
 
     /**
-     * The page asks for the policy only while it is not accepted and core_ai is the source it would reach.
+     * No AI source is asked, the AI Hub included, before the user accepted the AI usage policy of the site.
+     *
+     * Regression test: the policy was checked only on the core_ai fallback, while the hub sends the same text to an
+     * external provider.
+     */
+    public function test_no_source_is_reached_before_the_policy_is_accepted(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $generator = new ai_generator();
+        $rm = new \ReflectionMethod($generator, 'call_api');
+        $rm->setAccessible(true);
+        $result = $rm->invokeArgs($generator, ['', 'prompt', false, '']);
+
+        $this->assertFalse($result['success']);
+        $this->assertSame(get_string('error_ai_policy_not_accepted', 'local_playergames'), $result['message']);
+    }
+
+    /**
+     * The page asks for the policy only while it is not accepted and some AI source would be reached.
      */
     public function test_the_page_asks_for_the_policy_only_when_core_ai_needs_it(): void {
         $this->resetAfterTest();
