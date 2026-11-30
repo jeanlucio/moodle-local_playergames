@@ -8,11 +8,13 @@ Feature: Manage the seasons of PlayerGames
     Given I log in as "admin"
 
   Scenario: A new season is listed after it is saved
+    # Fixed dates: a relative date goes through userdate(), which drops the leading zero of a day under 10
+    # (2026-12-2), and the date field of the page refuses that.
     Given I am on the "local_playergames > Seasons" page
     When I set the following fields to these values:
-      | Season name | Spring                 |
-      | Start date  | ##+1 day##%Y-%m-%d##   |
-      | End date    | ##+30 days##%Y-%m-%d## |
+      | Season name | Spring     |
+      | Start date  | 2030-03-10 |
+      | End date    | 2030-04-10 |
     And I press "Save changes"
     Then I should see "Season created."
     And I should see "Spring"
