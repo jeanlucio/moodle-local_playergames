@@ -67,7 +67,7 @@
 * 🔐 **Privacidade (LGPD/GDPR):** Privacy Provider completo — declaração de metadados, export e
   deleção de todos os dados pessoais armazenados; cartuchos compartilhados são preservados com o
   autor anonimizado.
-* 🧪 **Testes Automatizados:** Suíte PHPUnit com 320 casos e 42 testes Node para as regras do
+* 🧪 **Testes Automatizados:** Suíte PHPUnit com 321 casos e 42 testes Node para as regras do
   PlayerBattle, verdes na matriz completa do CI, Moodle 4.5 a 5.3 (ver a seção
   [Testes Automatizados](#testing)).
 

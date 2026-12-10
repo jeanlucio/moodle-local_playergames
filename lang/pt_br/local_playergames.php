@@ -87,6 +87,7 @@ $string['admin_state_participation'] = 'Quem joga: {$a}';
 $string['admin_state_season_active'] = 'Ativa: {$a}';
 $string['admin_state_season_none'] = 'Nenhuma temporada ativa';
 $string['admin_state_season_upcoming'] = 'Próxima: começa em {$a}';
+$string['ai_privacy_notice'] = 'O que você digitar aqui é enviado a um provedor de IA. Não inclua dados pessoais de estudantes.';
 $string['autorenew_seasons'] = 'Abrir próxima temporada automaticamente';
 $string['autorenew_seasons_desc'] = 'Quando uma temporada encerra, o sistema cria e ativa a próxima automaticamente usando a duração configurada abaixo. A nova temporada herda os limites de XP da temporada encerrada.';
 $string['avatar_locked'] = 'Este avatar ainda está bloqueado. Alcance um nível maior para desbloqueá-lo.';

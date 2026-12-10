@@ -87,6 +87,7 @@ $string['admin_state_participation'] = 'Who plays: {$a}';
 $string['admin_state_season_active'] = 'Active: {$a}';
 $string['admin_state_season_none'] = 'No active season';
 $string['admin_state_season_upcoming'] = 'Next: starts on {$a}';
+$string['ai_privacy_notice'] = 'What you type here is sent to an AI provider. Do not include personal data of students.';
 $string['autorenew_seasons'] = 'Automatically open next season';
 $string['autorenew_seasons_desc'] = 'When a season closes, the system automatically creates and activates the next one using the duration configured below. The new season inherits the XP caps from the closed season.';
 $string['avatar_locked'] = 'This avatar is still locked. Reach a higher level to unlock it.';

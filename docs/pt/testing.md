@@ -9,6 +9,7 @@ completa (Moodle 4.5 → 5.3, PostgreSQL e MariaDB).
 
 | Arquivo de teste | Casos | O que é coberto |
 |------------------|------:|-----------------|
+| `ai_notice_test.php` | 1 | Todo formulário de geração por IA mostra o aviso de privacidade de IA e liga a ele os campos enviados à IA |
 | `cartridge/importer_test.php` | 14 | Importação de conceito e quiz; inferência de tipo; campos de um arquivo antigo ignorados; erros de schema; campos de tipo errado; a importação inteira salva em uma só transação |
 | `cartridge/exporter_test.php` | 5 | Estrutura do export concept/quiz e round-trip completo import→export incluindo metadados de raiz |
 | `cartridge/quiz_generator_test.php` | 12 | Parsing da resposta de quiz, persistência em `save_standalone`; respostas com campos de tipo errado |
@@ -62,7 +63,7 @@ completa (Moodle 4.5 → 5.3, PostgreSQL e MariaDB).
 | `event/events_test.php` | 1 | Os nove eventos disparam, são capturados e renderizam descrição |
 | `db_upgrade_test.php` | 6 | Passo de upgrade que remove um índice que repete uma chave: dois índices idênticos viram um, uma coluna sem índice recebe o índice da chave, um índice único é mantido; os jogos de conceito perdem a fonte glossário e a categoria |
 | `uninstall_test.php` | 2 | A desinstalação remove só as preferências de usuário do próprio plugin, pelo prefixo, e não faz nada quando não há nenhuma |
-| **Total** | **320** | |
+| **Total** | **321** | |
 
 ```bash
 vendor/bin/phpunit --testsuite local_playergames

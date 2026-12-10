@@ -61,7 +61,7 @@
   nightly retention task removes older ones, keeping each player's final result for the hall of fame.
 * 🔐 **Privacy (GDPR):** Complete Privacy Provider — metadata declaration, export and deletion of
   all stored personal data; shared cartridges are preserved with the uploader anonymised.
-* 🧪 **Automated Tests:** 320-case PHPUnit suite and 42 Node tests for PlayerBattle's rules, green
+* 🧪 **Automated Tests:** 321-case PHPUnit suite and 42 Node tests for PlayerBattle's rules, green
   across the full CI matrix, Moodle 4.5 to 5.3 (see the [Automated Tests](#testing) section).
 
 ## ⏳ In Development / Planned

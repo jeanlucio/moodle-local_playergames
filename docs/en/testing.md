@@ -8,6 +8,7 @@ PostgreSQL & MariaDB).
 
 | Test file | Cases | What is covered |
 |-----------|------:|-----------------|
+| `ai_notice_test.php` | 1 | Every AI generation form shows the AI privacy notice and ties the fields sent to the AI to it |
 | `cartridge/importer_test.php` | 14 | Concept and quiz import; type inference; fields of an older file ignored; schema-error paths; fields of the wrong type; the whole import saved in one transaction |
 | `cartridge/exporter_test.php` | 5 | Concept/quiz export structure and full import→export round-trip including root metadata |
 | `cartridge/quiz_generator_test.php` | 12 | Quiz response parsing, `save_standalone` persistence; responses with fields of the wrong type |
@@ -61,7 +62,7 @@ PostgreSQL & MariaDB).
 | `event/events_test.php` | 1 | All nine events trigger, are captured and render a description |
 | `db_upgrade_test.php` | 6 | Upgrade step that removes an index duplicating a key: two identical indexes become one, a column with no index gets the key's index, a single index is left alone; concept games lose the glossary source and the category |
 | `uninstall_test.php` | 2 | Uninstall removes only the plugin's own prefixed user preferences, and does nothing when there are none |
-| **Total** | **320** | |
+| **Total** | **321** | |
 
 ```bash
 vendor/bin/phpunit --testsuite local_playergames

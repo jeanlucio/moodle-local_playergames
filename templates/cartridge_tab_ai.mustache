@@ -105,6 +105,7 @@
                         </label>
                         <input type="text" id="pg-ai-topic" name="topic"
                                value="{{ai_form_topic}}" class="form-control" required
+                               aria-describedby="pg-ai-notice"
                                placeholder="{{#str}}cartridge_ai_topic_desc, local_playergames{{/str}}">
                     </div>
                     <div class="col-12">
@@ -112,8 +113,11 @@
                             {{#str}}cartridge_ai_context, local_playergames{{/str}}
                         </label>
                         <textarea id="pg-ai-context" name="ai_context" rows="4"
-                                  class="form-control"
+                                  class="form-control" aria-describedby="pg-ai-notice"
                                   placeholder="{{#str}}cartridge_ai_context_desc, local_playergames{{/str}}">{{ai_form_context}}</textarea>
+                        <p class="alert alert-info py-1 px-2 small mt-2 mb-0" role="note" id="pg-ai-notice">
+                            {{#str}}ai_privacy_notice, local_playergames{{/str}}
+                        </p>
                     </div>
                     <div class="col-md-4">
                         <label for="pg-ai-language" class="form-label">
@@ -258,6 +262,7 @@
                         </label>
                         <input type="text" id="pg-quiz-topic" name="topic"
                                value="{{quiz_form_topic}}" class="form-control" required
+                               aria-describedby="pg-quiz-notice"
                                placeholder="{{#str}}cartridge_ai_topic_desc, local_playergames{{/str}}">
                     </div>
                     <div class="col-12">
@@ -265,8 +270,11 @@
                             {{#str}}cartridge_ai_context, local_playergames{{/str}}
                         </label>
                         <textarea id="pg-quiz-context" name="ai_context" rows="4"
-                                  class="form-control"
+                                  class="form-control" aria-describedby="pg-quiz-notice"
                                   placeholder="{{#str}}cartridge_ai_context_desc, local_playergames{{/str}}">{{quiz_form_context}}</textarea>
+                        <p class="alert alert-info py-1 px-2 small mt-2 mb-0" role="note" id="pg-quiz-notice">
+                            {{#str}}ai_privacy_notice, local_playergames{{/str}}
+                        </p>
                     </div>
                     <div class="col-md-4">
                         <label for="pg-quiz-language" class="form-label">
