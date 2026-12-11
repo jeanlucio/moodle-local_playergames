@@ -198,6 +198,12 @@ class provider implements
             'timecreated'  => 'privacy:metadata:local_playergames_season_summary:timecreated',
         ], 'privacy:metadata:local_playergames_season_summary');
 
+        // A cartridge is teaching content shared with every teacher of the site and kept when its
+        // uploader leaves, so only the link to the uploader's account is personal data. Its name,
+        // version, language, type, active flag and dates describe the content. The author column
+        // is the credit printed on the cartridge: optional text typed when the cartridge is made or
+        // read from the imported file, never filled from the account, and it travels with every
+        // export of the cartridge like the author of any course material.
         $collection->add_database_table('local_playergames_cartridges', [
             'uploadedby' => 'privacy:metadata:local_playergames_cartridges:uploadedby',
         ], 'privacy:metadata:local_playergames_cartridges');
